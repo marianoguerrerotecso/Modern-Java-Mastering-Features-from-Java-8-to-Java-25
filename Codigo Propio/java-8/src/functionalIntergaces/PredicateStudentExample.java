@@ -60,12 +60,29 @@ public class PredicateStudentExample {
 
     }
 
+    public static void filterStudentsNegate() {
+
+        List<Student> students = StudentDataBase.getAllStudents();
+        List<Student> studentsFiltered = new ArrayList<>();
+
+        students.forEach((student -> {
+            if (p1.or(p2).negate().test(student)) {
+                studentsFiltered.add(student);
+            }
+        }));
+
+        System.out.println("Student list : " + students);
+        System.out.println("Filtered Student list : " + studentsFiltered);
+
+    }
+
     public static void main(String[] args) {
         filterStudentByGradeLevelMarianoImplementation();
         System.out.println("----------------");
         filterStudentByGpa();
         System.out.println("-----------------");
         filterStudents();
-
+        System.out.println("---------------");
+        filterStudentsNegate();
     }
 }
